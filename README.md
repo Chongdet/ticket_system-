@@ -2,38 +2,49 @@
 
 # <img src="https://api.iconify.design/lucide/ticket.svg?color=%23c84b31" width="28" height="28" alt="TicketFlash" valign="middle" />&nbsp; TicketFlash (`ticket_system`)
 
-**Concert Ticketing Web Application built with Django** — Fullstack Web Application Lab 5 (Database Normalization, Django ORM, Class-Based Views, Function-Based Views, ModelForm Validation, PRG Pattern, and Editorial Minimalist UI).
+**เว็บแอปพลิเคชันระบบจองตั๋วคอนเสิร์ตด้วย Django** — ใบงานปฏิบัติการที่ 5 (Lab 5A & 5B) รายวิชา Fullstack Web Application ด้วย Django ครอบคลุมการออกแบบฐานข้อมูลตามหลัก Normalization, Django ORM (`select_related`), Class-Based Views (CBV), Function-Based Views (FBV), Django ModelForm พร้อม Custom Validation, กลไก PRG Pattern และส่วนติดต่อผู้ใช้สไตล์ Editorial Minimal
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.12-18181b?style=flat-square&logo=python&logoColor=ffffff" alt="Python 3.12" />
   <img src="https://img.shields.io/badge/Django-6.1-092e20?style=flat-square&logo=django&logoColor=ffffff" alt="Django 6.1" />
   <img src="https://img.shields.io/badge/SQLite-Database-18181b?style=flat-square&logo=sqlite&logoColor=ffffff" alt="SQLite" />
-  <img src="https://img.shields.io/badge/HTML5_%26_CSS3-Editorial_UI-18181b?style=flat-square&logo=css3&logoColor=ffffff" alt="HTML5 and CSS3" />
-  <img src="https://img.shields.io/badge/Tests-6_Passing-1b6b46?style=flat-square&logo=pytest&logoColor=ffffff" alt="Tests Passing" />
+  <img src="https://img.shields.io/badge/HTML5_%26_CSS3-Editorial_UI-18181b?style=flat-square&logo=css3&logoColor=ffffff" alt="HTML5 และ CSS3" />
+  <img src="https://img.shields.io/badge/Tests-6_ผ่านทั้งหมด-1b6b46?style=flat-square&logo=pytest&logoColor=ffffff" alt="Tests Passing" />
 </p>
 
 </div>
 
 ---
 
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Core Capabilities
+## <img src="https://api.iconify.design/lucide/user.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; ข้อมูลผู้จัดทำ
 
-| Module | Implementation | Highlights |
-| :--- | :--- | :--- |
-| **Database & ORM** | `events/models.py`, `orders/models.py`, `payments/models.py` | Normalized `Category` (1:N with `Event`), `Order` (1:N with `Event`), and `Payment` (1:1 with `Order`). Uses `select_related()` to eliminate N+1 SQL queries. |
-| **Class-Based Views** | `EventListView`, `EventDetailView` | Generic `ListView` and `DetailView` for clean concert listing and detail views with automatic Sold-Out state handling. |
-| **Form & Business Logic** | `OrderForm`, `create_order`, `order_success` | Django `ModelForm` with custom `clean_quantity()` stock validation, `commit=False` assignment, real-time inventory deduction, CSRF protection, and Post/Redirect/Get (PRG) pattern. |
-| **Templates & Static** | `base.html`, `static/css/style.css` | DRY template inheritance (`{% extends %}`, `{% block %}`), Django Template Language filters (`floatformat`, `default`, `striptags`), and custom Swiss Editorial CSS design system. |
+| รายละเอียด | ข้อมูล |
+| :--- | :--- |
+| **ชื่อ - นามสกุล** | นาย ทรงเดช จำปาเทศ |
+| **รหัสนักศึกษา** | `68114540214` |
+| **รายวิชา** | Fullstack Web Application ด้วย Django (ใบงานปฏิบัติการที่ 5) |
+| **Repository** | https://github.com/Chongdet/ticket_system- |
 
 ---
 
-## <img src="https://api.iconify.design/lucide/database.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Database Schema
+## <img src="https://api.iconify.design/lucide/layers.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; ความสามารถหลักของระบบ
+
+| ส่วนประกอบ | ไฟล์ที่เกี่ยวข้อง | รายละเอียดการทำงาน |
+| :--- | :--- | :--- |
+| **ฐานข้อมูล & ORM** | `events/models.py`, `orders/models.py`, `payments/models.py` | แยกตาราง `Category` เชื่อมกับ `Event` แบบ 1:N (`SET_NULL`), `Order` เชื่อมกับ `Event` แบบ 1:N และ `Payment` เชื่อมกับ `Order` แบบ 1:1 พร้อมใช้ `select_related()` เพื่อแก้ปัญหา N+1 Query |
+| **Class-Based Views (CBV)** | `EventListView`, `EventDetailView` | ใช้ Generic `ListView` และ `DetailView` แสดงรายการและรายละเอียดคอนเสิร์ต พร้อมตรวจสอบสถานะบัตรหมด (`Sold Out`) อัตโนมัติ |
+| **Form & Business Logic (FBV)** | `OrderForm`, `create_order`, `order_success` | ใช้ `ModelForm` ร่วมกับ Custom Validation (`clean_quantity()`) ตรวจสอบสต็อก, บันทึกด้วย `commit=False`, ตัดจำนวนตั๋วคงเหลือจริง, ป้องกัน CSRF และใช้ PRG Pattern (`redirect`) ป้องกันการสั่งซื้อซ้ำเมื่อกด Refresh |
+| **Templates & Static Files** | `base.html`, `static/css/style.css` | สืบทอดแม่แบบด้วย DTL (`{% extends %}`, `{% block %}`) ตามหลัก DRY, ใช้ฟิลเตอร์ `floatformat`, `default`, `striptags` และออกแบบ UI สไตล์ Editorial Minimal |
+
+---
+
+## <img src="https://api.iconify.design/lucide/database.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; โครงสร้างฐานข้อมูล (ER Diagram)
 
 ```mermaid
 erDiagram
-    Category ||--o{ Event : "has (related_name='events')"
-    Event ||--o{ Order : "receives (related_name='orders')"
-    Order ||--o| Payment : "settled by (1:1)"
+    Category ||--o{ Event : "จัดหมวดหมู่ (related_name='events')"
+    Event ||--o{ Order : "มีคำสั่งซื้อ (related_name='orders')"
+    Order ||--o| Payment : "ชำระเงิน (1:1)"
 
     Category {
         int id PK
@@ -68,64 +79,77 @@ erDiagram
 
 ---
 
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Project Structure
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; โครงสร้างโฟลเดอร์โปรเจกต์
 
 ```text
 ticket_system-/
 ├── .gitignore
 ├── README.md
+├── screenshots/
+│   ├── Checkpoint1_Lab5A.png
+│   └── Checkpoint2_Lab5B.png
 └── ticket_system/
     ├── config/
-    │   ├── settings.py              # TEMPLATES['DIRS'], STATICFILES_DIRS, INSTALLED_APPS
-    │   └── urls.py                  # Root URL routing (events, orders, payments)
+    │   ├── settings.py              # ตั้งค่า TEMPLATES['DIRS'], STATICFILES_DIRS, INSTALLED_APPS
+    │   └── urls.py                  # เส้นทาง URL หลัก (events, orders, payments)
     ├── events/
-    │   ├── models.py                # Category & Event models
-    │   ├── views.py                 # EventListView (select_related) & EventDetailView
+    │   ├── models.py                # โมเดล Category และ Event
+    │   ├── views.py                 # EventListView (select_related) และ EventDetailView
     │   ├── urls.py
     │   └── templates/events/
     │       ├── event_list.html
     │       └── event_detail.html
     ├── orders/
-    │   ├── models.py                # Order model
-    │   ├── forms.py                 # OrderForm with clean_quantity() stock validation
-    │   ├── views.py                 # create_order (FBV + PRG) & order_success
+    │   ├── models.py                # โมเดล Order
+    │   ├── forms.py                 # OrderForm พร้อม clean_quantity() ตรวจสอบสต็อก
+    │   ├── views.py                 # create_order (FBV + PRG) และ order_success
     │   ├── urls.py
-    │   ├── tests.py                 # End-to-end automated Django test suite (6 tests)
+    │   ├── tests.py                 # ชุดทดสอบอัตโนมัติ (6 เคส)
     │   └── templates/orders/
     │       ├── order_form.html
     │       └── order_success.html
     ├── payments/
-    │   ├── models.py                # Payment model (1:1 with Order)
-    │   ├── views.py                 # checkout view
+    │   ├── models.py                # โมเดล Payment (1:1 กับ Order)
+    │   ├── views.py                 # หน้า checkout
     │   ├── urls.py
     │   └── templates/payments/
     │       └── checkout.html
     ├── static/css/
-    │   └── style.css                # Editorial minimal stylesheet
+    │   └── style.css                # ไฟล์ CSS หลักของระบบ
     ├── templates/
-    │   └── base.html                # Master DTL layout
+    │   └── base.html                # แม่แบบหน้าเว็บหลัก (Master Template)
     ├── db.sqlite3
     └── manage.py
 ```
 
 ---
 
-## <img src="https://api.iconify.design/lucide/route.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Application Routes
+## <img src="https://api.iconify.design/lucide/route.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; เส้นทาง URL ของระบบ
 
-| Method | Path | URL Name | View Type | Purpose |
+| Method | URL Path | ชื่อ URL | ประเภท View | หน้าที่ |
 | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/` | `event-home` | CBV (`ListView`) | List all concerts with categories via `select_related('category')` |
-| `GET` | `/event/<int:pk>/` | `event-detail` | CBV (`DetailView`) | Display concert details, remaining stock, and booking CTA |
-| `GET` / `POST` | `/orders/create/<int:event_id>/` | `order-create` | FBV | Render order form, validate stock, deduct tickets, redirect (PRG) |
-| `GET` | `/orders/success/<int:order_id>/` | `order-success` | FBV | Display ticket confirmation receipt and calculated total price |
-| `GET` | `/payments/checkout/` | `payment-checkout` | FBV | Payment checkout handoff screen |
-| `GET` | `/admin/` | `admin:index` | Built-in | Django Admin interface for `Category`, `Event`, `Order`, `Payment` |
+| `GET` | `/` | `event-home` | CBV (`ListView`) | แสดงรายการคอนเสิร์ตทั้งหมดพร้อมหมวดหมู่ด้วย `select_related('category')` |
+| `GET` | `/event/<int:pk>/` | `event-detail` | CBV (`DetailView`) | แสดงรายละเอียดคอนเสิร์ต ราคา และจำนวนบัตรคงเหลือ |
+| `GET` / `POST` | `/orders/create/<int:event_id>/` | `order-create` | FBV | แสดงฟอร์มจองตั๋ว ตรวจสอบสต็อก บันทึกคำสั่งซื้อ ตัดสต็อก และ Redirect (PRG) |
+| `GET` | `/orders/success/<int:order_id>/` | `order-success` | FBV | แสดงใบยืนยันคำสั่งซื้อและยอดชำระรวม |
+| `GET` | `/payments/checkout/` | `payment-checkout` | FBV | หน้าชำระเงินของแอป Payments |
+| `GET` | `/admin/` | `admin:index` | Built-in | ระบบจัดการหลังบ้าน Django Admin |
 
 ---
 
-## <img src="https://api.iconify.design/lucide/terminal.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Quick Start
+## <img src="https://api.iconify.design/lucide/monitor.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; ตัวอย่างผลลัพธ์การทำงาน
 
-### 1. Clone and create virtual environment
+### Checkpoint 1 (Lab 5A) — หน้าแสดงรายการ/รายละเอียดคอนเสิร์ต และโครงสร้างโฟลเดอร์
+![Checkpoint 1 Lab 5A](screenshots/Checkpoint1_Lab5A.png)
+
+### Checkpoint 2 (Lab 5B) — การทดสอบ Validation, หน้าสั่งซื้อสำเร็จ (PRG) และตัดสต็อกจริง
+![Checkpoint 2 Lab 5B](screenshots/Checkpoint2_Lab5B.png)
+
+---
+
+## <img src="https://api.iconify.design/lucide/terminal.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; วิธีการติดตั้งและรันโปรเจกต์
+
+### 1. โคลนโปรเจกต์และสร้าง Virtual Environment
 
 ```bash
 git clone https://github.com/Chongdet/ticket_system-.git
@@ -135,7 +159,7 @@ source venv/bin/activate
 pip install django
 ```
 
-### 2. Apply database migrations
+### 2. รัน Migration เพื่อสร้างตารางฐานข้อมูล
 
 ```bash
 cd ticket_system
@@ -143,7 +167,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 3. Seed sample data (optional — pre-seeded in `db.sqlite3`)
+### 3. เพิ่มข้อมูลตัวอย่าง (หากต้องการรีเซ็ตข้อมูลเริ่มต้น)
 
 ```bash
 python manage.py shell -c '
@@ -161,35 +185,29 @@ Event.objects.get_or_create(
 '
 ```
 
-### 4. Start the development server
+### 4. เริ่มรันเซิร์ฟเวอร์พัฒนา
 
 ```bash
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+เปิดเบราว์เซอร์ไปที่ `http://127.0.0.1:8000/`
 
 ---
 
-## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Testing & Verification
+## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; การทดสอบระบบ (Automated Tests)
 
-Run the automated test suite from `ticket_system/`:
+รันชุดทดสอบทั้งหมดจากโฟลเดอร์ `ticket_system/`:
 
 ```bash
 python manage.py test -v 2
 ```
 
-Verified test cases in `orders/tests.py`:
+รายการทดสอบที่ครอบคลุมใน `orders/tests.py`:
 
-- **Static Asset Resolution:** Confirms `static/css/style.css` is discovered by Django `staticfiles`.
-- **N+1 Query Prevention:** Asserts `EventListView` executes in exactly `1` SQL query using `select_related('category')`.
-- **Event Detail & Sold-Out Guard:** Verifies active booking CTA and automatic `Sold Out` state when `available_tickets == 0`.
-- **Custom Form Validation:** Rejects `quantity <= 0` and quantities exceeding `event.available_tickets` without saving or deducting stock.
-- **Stock Deduction & PRG Pattern:** Confirms valid order creation redirects via `302` to `order-success`, deducts inventory accurately, and computes `total_price`.
-- **Checkout Handoff:** Verifies `/payments/checkout/` responds with `200 OK`.
-
----
-
-## <img src="https://api.iconify.design/lucide/user.svg?color=%23c84b31" width="20" height="20" alt="" valign="middle" />&nbsp; Author
-
-**Chongdet Jumpates** — Fullstack Web Application with Django (Lab 5)
+- **Static Files:** ยืนยันการโหลดไฟล์ `static/css/style.css` ผ่านระบบ `staticfiles`
+- **Query Optimization (N+1 Prevention):** ตรวจสอบว่า `EventListView` ยิงคำสั่ง SQL เพียง `1` ครั้งด้วย `select_related('category')`
+- **Event Detail & Sold-Out State:** ตรวจสอบปุ่มสั่งซื้อเมื่อยังมีบัตร และสถานะ `บัตรจำหน่ายหมดแล้ว (Sold Out)` เมื่อ `available_tickets == 0`
+- **Custom Form Validation:** ตรวจสอบการปฏิเสธเมื่อกรอก `quantity <= 0` หรือกรอกเกินจำนวนบัตรคงเหลือโดยไม่บันทึกลงฐานข้อมูล
+- **Stock Deduction & PRG Pattern:** ยืนยันการ Redirect `302` ไปหน้า `order-success`, การตัดสต็อกจริง และการคำนวณยอดชำระรวมถูกต้อง
+- **Payments Checkout:** ยืนยันการเปิดหน้า `/payments/checkout/` ด้วยสถานะ `200 OK`
