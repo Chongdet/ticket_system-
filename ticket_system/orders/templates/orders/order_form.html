@@ -1,35 +1,101 @@
 {% extends 'base.html' %}
 
-{% block title %}จองตั๋ว: {{ event.title }}{% endblock %}
+{% block title %}จองตั๋ว: {{ event.title }} | TicketFlash{% endblock %}
 
 {% block content %}
-    <div class="card">
-        <h2>แบบฟอร์มสั่งซื้อตั๋วคอนเสิร์ต</h2>
-        <p><strong>งานคอนเสิร์ต:</strong> {{ event.title }} ({{ event.price|floatformat:2 }} บาท/ใบ)</p>
-        <p><strong>ตั๋วคงเหลือ:</strong> {{ event.available_tickets }} ใบ</p>
-        <hr>
+    <a href="{% url 'event-detail' event.pk %}" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>กลับหน้ารายละเอียด</span>
+    </a>
 
-        <form method="post" novalidate>
-            {% csrf_token %}
+    <div class="split-layout">
+        <section class="card form-card">
+            <span class="eyebrow">Reservation</span>
+            <h1 class="form-heading">แบบฟอร์มสั่งซื้อตั๋วคอนเสิร์ต</h1>
+            <p class="form-lead">กรุณาระบุอีเมลสำหรับรับตั๋วอิเล็กทรอนิกส์และจำนวนบัตรที่ต้องการสำรอง</p>
 
-            {% if form.errors %}
-                <div class="alert-error">
-                    กรุณาตรวจสอบข้อมูลให้ถูกต้องตามคำแนะนำด้านล่าง
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert-error" role="alert">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">
+                            <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M8 5V8.5M8 11H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>กรุณาตรวจสอบข้อมูลให้ถูกต้องตามคำแนะนำด้านล่าง</span>
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <small class="field-error">{{ field.errors|striptags }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">
+                        <span>ยืนยันการสั่งซื้อ</span>
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <a href="{% url 'event-detail' event.pk %}" class="btn btn-secondary">ยกเลิก</a>
                 </div>
-            {% endif %}
+            </form>
+        </section>
 
-            {% for field in form %}
-                <div class="form-group">
-                    {{ field.label_tag }}
-                    {{ field }}
-                    {% if field.errors %}
-                        <small style="color: #b91c1c;">{{ field.errors|striptags }}</small>
-                    {% endif %}
+        <aside class="summary-panel" data-unit-price="{{ event.price }}">
+            <h2 class="summary-heading">Order Summary</h2>
+
+            <div class="summary-rows">
+                <div class="summary-row">
+                    <span class="summary-row-label">งานคอนเสิร์ต</span>
+                    <span class="summary-row-val">{{ event.title }}</span>
                 </div>
-            {% endfor %}
-
-            <button type="submit" class="btn">ยืนยันการสั่งซื้อ</button>
-            <a href="{% url 'event-detail' event.pk %}" style="margin-left: 1rem;">ยกเลิก</a>
-        </form>
+                <div class="summary-row">
+                    <span class="summary-row-label">ราคาต่อใบ</span>
+                    <span class="summary-row-val">{{ event.price|floatformat:2 }} บาท</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">ตั๋วคงเหลือ</span>
+                    <span class="summary-row-val">{{ event.available_tickets }} ใบ</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span class="summary-row-label">ยอดประมาณการ</span>
+                    <span class="summary-row-val" id="live-subtotal">{{ event.price|floatformat:2 }} บาท</span>
+                </div>
+            </div>
+        </aside>
     </div>
+
+    <script>
+        (function () {
+            var qtyInput = document.getElementById('id_quantity');
+            var panel = document.querySelector('[data-unit-price]');
+            var subtotalEl = document.getElementById('live-subtotal');
+            if (!qtyInput || !panel || !subtotalEl) return;
+            var unitPrice = parseFloat(panel.getAttribute('data-unit-price')) || 0;
+            function updateTotal() {
+                var qty = parseInt(qtyInput.value, 10);
+                if (!isNaN(qty) && qty > 0) {
+                    var total = unitPrice * qty;
+                    subtotalEl.textContent = total.toLocaleString('en-US', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }) + ' บาท';
+                } else {
+                    subtotalEl.textContent = '0.00 บาท';
+                }
+            }
+            qtyInput.addEventListener('input', updateTotal);
+            updateTotal();
+        })();
+    </script>
 {% endblock %}

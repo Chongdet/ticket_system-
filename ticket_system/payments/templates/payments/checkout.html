@@ -3,10 +3,28 @@
 {% block title %}ชำระเงิน | TicketFlash{% endblock %}
 
 {% block content %}
-    <div class="card">
-        <h2>หน้าชำระเงิน (Payments App)</h2>
-        <p>ระบบพร้อมรับการชำระเงินสำหรับคำสั่งซื้อของคุณ</p>
-        <hr>
-        <a href="{% url 'event-home' %}" class="btn">กลับหน้าหลัก</a>
+    <div class="receipt-wrap">
+        <section class="card form-card">
+            <span class="eyebrow">Payments App</span>
+            <h1 class="form-heading">หน้าชำระเงิน</h1>
+            <p class="form-lead">คำสั่งซื้อของคุณพร้อมสำหรับการดำเนินการชำระเงินแล้ว</p>
+
+            <hr class="meta-divider">
+
+            <div class="summary-rows">
+                <div class="summary-row">
+                    <span class="summary-row-label">ช่องทางที่รองรับ</span>
+                    <span class="summary-row-val">PromptPay / Credit Card</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">สถานะระบบ</span>
+                    <span class="summary-row-val">พร้อมใช้งาน</span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'event-home' %}" class="btn">กลับหน้าหลัก</a>
+            </div>
+        </section>
     </div>
 {% endblock %}

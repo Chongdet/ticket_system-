@@ -3,16 +3,37 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}TicketFlash - ระบบจองตั๋วคอนเสิร์ต{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TicketFlash — ระบบจองตั๋วคอนเสิร์ต{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="{% url 'event-home' %}">TicketFlash</a>
-        <span>Fullstack Django Lab 5</span>
-    </nav>
-    <div class="container">
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="{% url 'event-home' %}" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-wordmark">TICKETFLASH</span>
+            </a>
+            <div class="nav-meta">
+                <span class="nav-tag">Box Office</span>
+                <span class="nav-divider" aria-hidden="true">/</span>
+                <span class="nav-edition">Lab 05</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
         {% block content %}{% endblock %}
-    </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>TicketFlash &mdash; Official Concert Box Office</span>
+            <span>Fullstack Django</span>
+        </div>
+    </footer>
 </body>
 </html>

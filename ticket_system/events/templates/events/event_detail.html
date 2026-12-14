@@ -3,19 +3,68 @@
 {% block title %}{{ event.title }} | TicketFlash{% endblock %}
 
 {% block content %}
-    <div class="card">
-        <span class="badge">{{ event.category.name|default:"ทั่วไป" }}</span>
-        <h1>{{ event.title }}</h1>
-        <p>{{ event.description|default:"ไม่มีรายละเอียดเพิ่มเติม" }}</p>
-        <hr>
-        <p><strong>ราคาบัตร:</strong> {{ event.price|floatformat:2 }} บาท</p>
-        <p><strong>จำนวนบัตรคงเหลือ:</strong> {{ event.available_tickets }} ใบ</p>
+    <a href="{% url 'event-home' %}" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>กลับหน้าหลัก</span>
+    </a>
 
-        {% if event.available_tickets > 0 %}
-            <a href="{% url 'order-create' event.pk %}" class="btn">ดำเนินการสั่งซื้อตั๋ว</a>
-        {% else %}
-            <span class="btn btn-disabled">บัตรจำหน่ายหมดแล้ว (Sold Out)</span>
-        {% endif %}
-        <a href="{% url 'event-home' %}" style="margin-left: 1rem;">กลับหน้าหลัก</a>
+    <div class="split-layout">
+        <article class="card detail-card">
+            <span class="badge">{{ event.category.name|default:"ทั่วไป" }}</span>
+            <h1 class="detail-title">{{ event.title }}</h1>
+            <p class="detail-description">{{ event.description|default:"ไม่มีรายละเอียดเพิ่มเติม" }}</p>
+
+            <hr class="meta-divider">
+
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span class="spec-label">หมวดหมู่การแสดง</span>
+                    <span class="spec-value">{{ event.category.name|default:"ทั่วไป" }}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">สถานะการจำหน่าย</span>
+                    <span class="spec-value">
+                        {% if event.available_tickets > 0 %}
+                            เปิดจำหน่าย (เหลือ {{ event.available_tickets }} ใบ)
+                        {% else %}
+                            จำหน่ายหมดแล้ว
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </article>
+
+        <aside class="summary-panel">
+            <h2 class="summary-heading">Box Office Summary</h2>
+
+            <div class="summary-price-row">
+                <span class="summary-row-label">ราคาบัตร</span>
+                <span class="summary-price">{{ event.price|floatformat:2 }}<span class="price-unit">บาท</span></span>
+            </div>
+
+            <div class="summary-rows">
+                <div class="summary-row">
+                    <span class="summary-row-label">จำนวนบัตรคงเหลือ</span>
+                    <span class="summary-row-val">{{ event.available_tickets }} ใบ</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-row-label">รูปแบบบัตร</span>
+                    <span class="summary-row-val">E-Ticket (ส่งทางอีเมล)</span>
+                </div>
+            </div>
+
+            {% if event.available_tickets > 0 %}
+                <a href="{% url 'order-create' event.pk %}" class="btn btn-full">
+                    <span>ดำเนินการสั่งซื้อตั๋ว</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            {% else %}
+                <span class="btn btn-full btn-disabled">บัตรจำหน่ายหมดแล้ว (Sold Out)</span>
+            {% endif %}
+        </aside>
     </div>
 {% endblock %}
