@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}ชำระเงิน | TicketFlash{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>หน้าชำระเงิน (Payments App)</h2>
+        <p>ระบบพร้อมรับการชำระเงินสำหรับคำสั่งซื้อของคุณ</p>
+        <hr>
+        <a href="{% url 'event-home' %}" class="btn">กลับหน้าหลัก</a>
+    </div>
+{% endblock %}
